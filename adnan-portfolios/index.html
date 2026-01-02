@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adnan | WordPress Developer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Outfit:wght@700;900&display=swap" rel="stylesheet">
+    <style>
+        /* --- EASY EDIT VARIABLES --- */
+        :root {
+            --bg: #09090b;
+            --card-bg: #18181b;
+            --text-main: #fafafa;
+            --text-muted: #a1a1aa;
+            --accent: #10b981; /* Emerald */
+            --font-body: 'Inter', sans-serif;
+            --font-heading: 'Outfit', sans-serif;
+            --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* --- RESET & BASE --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { 
+            background-color: var(--bg); 
+            color: var(--text-main); 
+            font-family: var(--font-body);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* --- LAYOUT --- */
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 2rem; }
+        section { padding: 8rem 0; }
+
+        /* --- NAVIGATION --- */
+        nav {
+            position: fixed; top: 0; width: 100%; z-index: 100;
+            background: rgba(9, 9, 11, 0.8);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            padding: 1.5rem 0;
+        }
+        nav .container { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-family: var(--font-heading); font-weight: 900; font-size: 1.5rem; text-decoration: none; color: var(--text-main); letter-spacing: -1px; }
+        .nav-links { display: flex; gap: 2rem; }
+        .nav-links a { text-decoration: none; color: var(--text-muted); font-size: 0.9rem; font-weight: 500; transition: var(--transition); }
+        .nav-links a:hover { color: var(--text-main); }
+
+        /* --- HERO --- */
+        .hero { padding-top: 12rem; padding-bottom: 6rem; }
+        .badge { 
+            display: inline-block; padding: 0.5rem 1rem; background: rgba(16, 185, 129, 0.1); 
+            color: var(--accent); border-radius: 100px; font-size: 0.75rem; font-weight: 700; 
+            text-transform: uppercase; letter-spacing: 1px; margin-bottom: 2rem;
+        }
+        h1 { font-family: var(--font-heading); font-size: clamp(3rem, 8vw, 6rem); line-height: 1; margin-bottom: 2rem; letter-spacing: -0.04em; }
+        h1 span { color: var(--text-muted); font-style: italic; font-weight: 400; }
+        .hero p { font-size: 1.25rem; color: var(--text-muted); max-width: 600px; font-weight: 300; margin-bottom: 3rem; }
+        
+        .cta-group { display: flex; gap: 1rem; }
+        .btn { 
+            padding: 1rem 2rem; border-radius: 100px; text-decoration: none; font-weight: 600; 
+            transition: var(--transition); display: inline-block;
+        }
+        .btn-primary { background: var(--text-main); color: var(--bg); }
+        .btn-primary:hover { transform: translateY(-2px); opacity: 0.9; }
+        .btn-secondary { border: 1px solid rgba(255,255,255,0.1); color: var(--text-main); }
+        .btn-secondary:hover { background: rgba(255,255,255,0.05); }
+
+        /* --- PROJECTS GRID --- */
+        .section-title { margin-bottom: 4rem; }
+        .section-title h2 { font-family: var(--font-heading); font-size: 3rem; letter-spacing: -0.02em; }
+        .section-title p { color: var(--text-muted); text-transform: uppercase; font-size: 0.75rem; letter-spacing: 2px; font-weight: 700; margin-bottom: 0.5rem; }
+
+        .project-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 2rem; }
+        @media (max-width: 600px) { .project-grid { grid-template-columns: 1fr; } }
+
+        .project-card { 
+            background: var(--card-bg); border-radius: 24px; overflow: hidden; 
+            border: 1px solid rgba(255,255,255,0.05); transition: var(--transition);
+        }
+        .project-card:hover { border-color: rgba(255,255,255,0.2); transform: translateY(-4px); }
+        .project-img { width: 100%; aspect-ratio: 16/10; background: #27272a; object-fit: cover; filter: grayscale(100%); transition: var(--transition); }
+        .project-card:hover .project-img { filter: grayscale(0%); }
+        .project-content { padding: 2rem; }
+        .project-category { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; color: var(--accent); margin-bottom: 0.5rem; display: block; }
+        .project-card h3 { font-size: 1.5rem; margin-bottom: 1rem; font-family: var(--font-heading); }
+        .project-card p { color: var(--text-muted); font-size: 0.95rem; line-height: 1.5; }
+
+        /* --- SERVICES --- */
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+        .service-card { padding: 3rem 2rem; background: rgba(255,255,255,0.02); border-radius: 24px; border: 1px solid rgba(255,255,255,0.05); }
+        .service-card h3 { margin-bottom: 1rem; font-family: var(--font-heading); font-size: 1.25rem; }
+        .service-card p { color: var(--text-muted); font-size: 0.9rem; }
+
+        /* --- CONTACT --- */
+        .contact-box { 
+            background: #fff; color: #000; border-radius: 40px; padding: 5rem 2rem; text-align: center; 
+            position: relative; overflow: hidden;
+        }
+        .contact-box h2 { font-family: var(--font-heading); font-size: clamp(2rem, 6vw, 4rem); letter-spacing: -0.04em; margin-bottom: 2rem; }
+        .contact-box .btn-primary { background: #000; color: #fff; padding: 1.5rem 3rem; font-size: 1.2rem; }
+
+        /* --- FOOTER --- */
+        footer { padding: 4rem 0; border-top: 1px solid rgba(255,255,255,0.05); color: var(--text-muted); font-size: 0.8rem; }
+        .footer-flex { display: flex; justify-content: space-between; align-items: center; }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@^19.2.3",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "vite": "https://esm.sh/vite@^7.3.0",
+    "@vitejs/plugin-react": "https://esm.sh/@vitejs/plugin-react@^5.1.2"
+  }
+}
+</script>
+</head>
+<body>
+
+    <nav>
+        <div class="container">
+            <a href="#" class="logo">ADNAN</a>
+            <div class="nav-links">
+                <a href="#work">Work</a>
+                <a href="#services">Services</a>
+                <a href="#contact">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+        
+        <!-- HERO -->
+        <section class="hero">
+            <span class="badge">WordPress Specialist</span>
+            <h1>High-performance websites that <span>actually</span> work.</h1>
+            <p>I build lean, fast, and secure WordPress solutions for businesses that value speed and conversion over bloat.</p>
+            <div class="cta-group">
+                <a href="#work" class="btn btn-primary">View my work</a>
+                <a href="#contact" class="btn btn-secondary">Get in touch</a>
+            </div>
+        </section>
+
+        <!-- WORK -->
+        <section id="work">
+            <div class="section-title">
+                <p>Selected Works</p>
+                <h2>Portfolio</h2>
+            </div>
+
+            <div class="project-grid">
+                <!-- Project 1 -->
+                <div class="project-card">
+                    <img src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?auto=format&fit=crop&q=80&w=800" alt="EcoStyle" class="project-img">
+                    <div class="project-content">
+                        <span class="project-category">E-Commerce</span>
+                        <h3>EcoStyle Fashion</h3>
+                        <p>A headless WordPress build using WooCommerce. Focused on sub-2s load times and a seamless mobile checkout experience.</p>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="project-card">
+                    <img src="https://images.unsplash.com/photo-1611974714658-058e11e3b122?auto=format&fit=crop&q=80&w=800" alt="FinTech" class="project-img">
+                    <div class="project-content">
+                        <span class="project-category">Performance</span>
+                        <h3>FinTech Insights</h3>
+                        <p>Turned a bloated 15s-load-time blog into a high-speed portal scoring 98/100 on Google PageSpeed Insights.</p>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="project-card">
+                    <img src="https://images.unsplash.com/photo-1497215728101-856f4ea42174?auto=format&fit=crop&q=80&w=800" alt="Aura" class="project-img">
+                    <div class="project-content">
+                        <span class="project-category">Corporate</span>
+                        <h3>Aura Agency</h3>
+                        <p>Custom theme development using Advanced Custom Fields (ACF). Zero page builders, 100% custom-coded for reliability.</p>
+                    </div>
+                </div>
+
+                <!-- Project 4 -->
+                <div class="project-card">
+                    <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&q=80&w=800" alt="RealEstate" class="project-img">
+                    <div class="project-content">
+                        <span class="project-category">Listing Portal</span>
+                        <h3>Urban Real Estate</h3>
+                        <p>Integrated complex property search filters and Google Maps API into a custom WordPress dashboard for easy management.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SERVICES -->
+        <section id="services">
+            <div class="section-title">
+                <p>Expertise</p>
+                <h2>What I do</h2>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <h3>Custom Development</h3>
+                    <p>Clean-coded WordPress themes and plugins built from the ground up. No unnecessary bloat or security risks.</p>
+                </div>
+                <div class="service-card">
+                    <h3>Performance Tuning</h3>
+                    <p>I fix slow websites. Optimization of database, assets, and server-side logic to ensure lightning-fast speed.</p>
+                </div>
+                <div class="service-card">
+                    <h3>Maintenance & SEO</h3>
+                    <p>Strategic on-page SEO setup combined with regular security updates and performance monitoring.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT -->
+        <section id="contact">
+            <div class="contact-box">
+                <h2>Let's build something exceptional.</h2>
+                <a href="mailto:hello@adnan.com" class="btn btn-primary">Send an Email</a>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="container footer-flex">
+            <p>&copy; 2025 Adnan. WordPress Developer.</p>
+            <p>Focused on simplicity and results.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
